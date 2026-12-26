@@ -1,0 +1,36 @@
+# Backend (Java / Maven / Spring Boot)
+backend/target/
+backend/data/
+*.class
+*.jar
+*.war
+*.log
+
+# SQLite database files
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+
+# Frontend (Node / Vite)
+frontend/node_modules/
+frontend/dist/
+frontend/dist-ssr/
+npm-debug.log*
+
+# Environment & Secrets (keep .env.example files!)
+.env
+.env.*
+!.env.example
+
+# IDEs & Editors
+.idea/
+.vscode/
+*.iml
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
