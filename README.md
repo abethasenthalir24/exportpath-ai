@@ -2,6 +2,8 @@
 
 An export readiness checker for **Indian MSMEs** built with **Java 21, Spring Boot, SQLite** (`/backend`) and **React, Vite, Tailwind CSS** (`/frontend`).
 
+**Live App:** [https://exportpath-ai.vercel.app](https://exportpath-ai.vercel.app)
+
 > **Demo Compliance Rules Disclaimer:** All document requirements, weights, priority tags, and next-step tips in this project are **demo data** for educational and portfolio purposes only. They are not official legal or customs advice. Always verify current requirements with DGFT, CBIC, ICEGATE, Export Promotion Councils, and destination-country customs authorities.
 
 ---
@@ -13,6 +15,22 @@ An export readiness checker for **Indian MSMEs** built with **Java 21, Spring Bo
 3. **Prioritized Missing Documents** — Lists missing documents sorted by priority (`CRITICAL` → `HIGH` → `MEDIUM` → `LOW`) and weight, each with a practical next step.
 4. **"Explain my score" (Gemini AI + Fallback)** — Calls the **Gemini API** from the backend using environment variables (`GEMINI_API_KEY`, `GEMINI_MODEL`). If the key is missing or the API call fails, it seamlessly returns a **rule-based fallback** explanation and clearly labels the source.
 5. **"Try Demo" Button** — Pre-fills **Kovai Cotton Works** (*Cotton Garments → Germany*) and runs the assessment in one click (`55/100 · Developing Readiness`).
+
+## Scoring Formula
+
+Each applicable compliance rule (matching `ALL` plus any product/country-specific overrides) carries a point weight totaling **100 points** across four categories:
+
+- **Registration & Identity:** 25 pts (`IEC`, `GST_REG`, `RCMC`)
+- **Shipping & Customs:** 30 pts (`COMMERCIAL_INVOICE`, `PACKING_LIST`, `CERTIFICATE_OF_ORIGIN`, `HS_CODE`)
+- **Quality & Compliance:** 25 pts (`PRODUCT_SAFETY_LABEL` tailored by product/country, `QUALITY_INSPECTION`)
+- **Banking & Trade Finance:** 20 pts (`AD_CODE`, `LUT`)
+
+```text
+Score = round((sum of held document weights / sum of applicable document weights) × 100)
+```
+
+Readiness levels: **`80–100`** Export Ready · **`50–79`** Developing Readiness · **`0–49`** Early Stage.  
+Missing documents are sorted by **priority** (`CRITICAL` → `HIGH` → `MEDIUM` → `LOW`), then **weight** (highest first), then **document name**. Duplicate or unknown document codes are ignored so scores cannot be inflated.
 
 ---
 

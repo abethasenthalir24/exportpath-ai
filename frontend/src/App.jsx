@@ -275,9 +275,29 @@ export default function App() {
 
       <footer className="bg-white border-t border-slate-200 mt-10">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
-          <span>
-            <strong className="text-navy-900">ExportPathAI</strong> — Built for Indian MSMEs
-          </span>
+          <div className="flex flex-wrap items-center justify-center sm:justify-start gap-x-2 gap-y-1">
+            <span>
+              Built by <strong className="text-navy-900">Abetha Senthalir</strong>
+            </span>
+            <span className="text-slate-300" aria-hidden="true">·</span>
+            <a
+              href="https://github.com/abethasenthalir24"
+              target="_blank"
+              rel="noreferrer"
+              className="font-medium text-navy-700 hover:text-brass-700 underline underline-offset-2 transition-colors"
+            >
+              GitHub
+            </a>
+            <span className="text-slate-300" aria-hidden="true">·</span>
+            <a
+              href="https://linkedin.com/in/abethasenthalir"
+              target="_blank"
+              rel="noreferrer"
+              className="font-medium text-navy-700 hover:text-brass-700 underline underline-offset-2 transition-colors"
+            >
+              LinkedIn
+            </a>
+          </div>
           <span>All compliance rules and weights shown are demo data.</span>
         </div>
       </footer>
